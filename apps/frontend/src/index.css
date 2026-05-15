@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #101010;
+    --bg-surface: #1a1a1a;
+    --bg-elevated: #242424;
+    --border-subtle: #2d2d2d;
+    --border-default: #3a3a3a;
+    --text-primary: #f5f5f5;
+    --text-secondary: #a0a0a0;
+    --text-muted: #6b6b6b;
+    --accent: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a3a3a;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}
+
+@layer components {
+  .threads-divider {
+    @apply border-t border-[#2d2d2d];
+  }
+
+  .threads-surface {
+    @apply bg-[#1a1a1a] border border-[#2d2d2d];
+  }
+
+  .icon-btn {
+    @apply flex items-center justify-center w-10 h-10 rounded-full transition-colors duration-150 text-[#a0a0a0] hover:text-white hover:bg-white/10 cursor-pointer;
+  }
+
+  .nav-item {
+    @apply flex items-center justify-center w-12 h-12 rounded-xl transition-all duration-150 cursor-pointer;
+  }
+
+  .nav-item:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .nav-item.active {
+    @apply text-white;
+  }
+
+  .nav-item:not(.active) {
+    @apply text-[#6b6b6b];
+  }
+}
+
+/* Modal backdrop blur */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Thread connector line */
+.thread-line {
+  width: 2px;
+  background: linear-gradient(to bottom, #3a3a3a, transparent);
+}
+
+/* Textarea auto-resize */
+textarea {
+  field-sizing: content;
+  min-height: 24px;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 100ms;
+}
+
+button, a, [role="button"] {
+  transition-duration: 150ms;
+}

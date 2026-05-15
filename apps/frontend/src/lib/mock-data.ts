@@ -1,0 +1,90 @@
+import type { User, Thread } from "@threads-clone/shared";
+
+export const mockCurrentUser: User = {
+  id: "u_current",
+  username: "virsyandr",
+  displayName: "Virsyandr",
+  avatarUrl: "https://api.dicebear.com/8.x/notionists/svg?seed=virsyandr&backgroundColor=1a1a1a",
+  bio: "Just vibing 🌙",
+  followersCount: 482,
+  followingCount: 231,
+  isVerified: false,
+  createdAt: new Date("2023-01-15"),
+};
+
+export const mockUsers: User[] = [
+  {
+    id: "u_haeng",
+    username: "haengbogkeikeu",
+    displayName: "haengbogkeikeu",
+    avatarUrl: "https://api.dicebear.com/8.x/notionists/svg?seed=haengbog&backgroundColor=2d1b69",
+    bio: "행복케이크 🎂",
+    followersCount: 1240,
+    followingCount: 88,
+    isVerified: false,
+    createdAt: new Date("2023-06-01"),
+  },
+  {
+    id: "u_andi",
+    username: "andi.pontianak",
+    displayName: "Andi Setiawan",
+    avatarUrl: "https://api.dicebear.com/8.x/notionists/svg?seed=andi&backgroundColor=0d3349",
+    bio: "Pontianak 🌴",
+    followersCount: 320,
+    followingCount: 150,
+    isVerified: true,
+    createdAt: new Date("2023-03-10"),
+  },
+];
+
+export const mockThreads: Thread[] = [
+  {
+    id: "t_001",
+    content:
+      "Pontianak unik banget ya, karena mayoritas masyarakatnya terdiri dari Tionghoa, Melayu, dan Dayak. Jadi tidak heran kalau banyak orang tua yang sudah mengenalkan les tambahan seperti Mandarin sejak anak usia 3-5 tahun.",
+    author: mockUsers[0],
+    media: [],
+    likesCount: 10,
+    repliesCount: 1,
+    repostsCount: 0,
+    quotesCount: 1,
+    visibility: "public",
+    createdAt: new Date(Date.now() - 7 * 60 * 60 * 1000),
+    updatedAt: new Date(Date.now() - 7 * 60 * 60 * 1000),
+    isLiked: false,
+    isReposted: false,
+  },
+  {
+    id: "t_002",
+    content:
+      "Ditambah lagi, Pontianak punya Universitas Tanjungpura yang memiliki program studi Bahasa Mandarin, sehingga kami juga terbantu dengan banyaknya tutor Mandarin berkualitas dari lulusan Untan.",
+    author: mockUsers[0],
+    media: [],
+    likesCount: 5,
+    repliesCount: 0,
+    repostsCount: 1,
+    quotesCount: 0,
+    visibility: "public",
+    replyTo: "t_001",
+    rootThread: "t_001",
+    createdAt: new Date(Date.now() - 6.5 * 60 * 60 * 1000),
+    updatedAt: new Date(Date.now() - 6.5 * 60 * 60 * 1000),
+    isLiked: true,
+    isReposted: false,
+  },
+  {
+    id: "t_003",
+    content: "Baru aja selesai nonton film di bioskop, ternyata bagus banget plotnya 🎬",
+    author: mockUsers[1],
+    media: [],
+    likesCount: 42,
+    repliesCount: 7,
+    repostsCount: 3,
+    quotesCount: 2,
+    visibility: "public",
+    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000),
+    updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000),
+    isLiked: false,
+    isReposted: false,
+  },
+];

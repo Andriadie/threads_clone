@@ -1,0 +1,112 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  username      String   @unique
+  displayName   String
+  email         String   @unique
+  passwordHash  String
+  avatarUrl     String?
+  bio           String?
+  isVerified    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  threads       Thread[]
+  likes         Like[]
+  reposts       Repost[]
+  followers     Follow[] @relation("Following")
+  following     Follow[] @relation("Follower")
+
+  @@map("users")
+}
+
+model Thread {
+  id          String          @id @default(cuid())
+  content     String
+  visibility  ThreadVisibility @default(PUBLIC)
+  authorId    String
+  replyToId   String?
+  rootId      String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  author      User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  replyTo     Thread?         @relation("ThreadReplies", fields: [replyToId], references: [id])
+  replies     Thread[]        @relation("ThreadReplies")
+  media       ThreadMedia[]
+  likes       Like[]
+  reposts     Repost[]
+
+  @@map("threads")
+}
+
+enum ThreadVisibility {
+  PUBLIC
+  FOLLOWERS
+  MENTIONED
+}
+
+model ThreadMedia {
+  id        String   @id @default(cuid())
+  threadId  String
+  type      String   // image | video | gif
+  url       String
+  altText   String?
+  width     Int?
+  height    Int?
+  order     Int      @default(0)
+
+  thread    Thread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@map("thread_media")
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  userId    String
+  threadId  String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  thread    Thread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, threadId])
+  @@map("likes")
+}
+
+model Repost {
+  id        String   @id @default(cuid())
+  userId    String
+  threadId  String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  thread    Thread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, threadId])
+  @@map("reposts")
+}
+
+model Follow {
+  id          String   @id @default(cuid())
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  follower    User     @relation("Follower", fields: [followerId], references: [id], onDelete: Cascade)
+  following   User     @relation("Following", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+  @@map("follows")
+}
